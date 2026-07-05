@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Only Us</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #141414; color: #ffffff; font-family: 'Calibri Light', 'Calibri', 'Segoe UI', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        .screen { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; opacity: 0; pointer-events: none; transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+        .screen.active { opacity: 1; pointer-events: auto; }
+        
+        /* Netflix Style Intro */
+        .netflix-title { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; color: #fff; margin-bottom: 40px; }
+        .profile-container { display: flex; gap: 30px; justify-content: center; align-items: center; }
+        .profile-box { cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease; }
+        .profile-box:hover { transform: scale(1.05); }
+        .profile-icon { width: 90px; height: 90px; border-radius: 4px; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: bold; color: white; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .p-erin { background-color: #e50914; }
+        .p-rian { background-color: #0071eb; }
+        .profile-name { font-size: 1rem; color: #808080; transition: color 0.3s ease; }
+        .profile-box:hover .profile-name { color: #fff; }
+
+        /* Typography & Content */
+        .fade-text { max-width: 600px; line-height: 1.8; font-size: 1.15rem; white-space: pre-line; color: #e5e5e5; font-weight: 300; }
+        .title { font-size: 2.3rem; letter-spacing: 2px; margin-bottom: 20px; color: #fff; font-weight: bold; }
+        .subtitle { font-size: 0.9rem; color: #e50914; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; font-weight: bold; }
+        
+        /* Buttons */
+        .btn { margin-top: 30px; padding: 10px 25px; background: #e50914; border: none; color: white; cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; font-weight: bold; transition: background 0.2s ease; text-transform: uppercase; border-radius: 3px; }
+        .btn:hover { background: #b81d24; }
+        .btn-next { background: transparent; border: 1px solid #808080; color: #808080; }
+        .btn-next:hover { background: #ffffff; border-color: #ffffff; color: #000000; }
+        
+        /* Elements */
+        .main-photo { width: 240px; height: auto; max-height: 280px; object-fit: cover; margin-bottom: 25px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
+        .progress-container { width: 250px; height: 3px; background: #404040; margin-top: 25px; border-radius: 2px; }
+        .progress-bar { width: 0%; height: 100%; background: #e50914; transition: width 0.1s linear; border-radius: 2px; }
+        .heart { color: #e50914; font-size: 1.5rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- LAGU BEAUTIFUL IN WHITE -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SCREEN 1: NETFLIX PROFILE SELECTION (OPENING) -->
+    <div class="screen active" id="s1">
+        <div class="netflix-title">Siapa yang sedang menonton?</div>
+        <div class="profile-container">
+            <div class="profile-box" onclick="startStory('Erin')">
+                <div class="profile-icon p-erin">E</div>
+                <div class="profile-name">Erin</div>
+            </div>
+            <div class="profile-box" onclick="startStory('Rian')">
+                <div class="profile-icon p-rian">R</div>
+                <div class="profile-name">Rian</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: INTRO LOADING ALA NETFLIX -->
+    <div class="screen" id="s2">
+        <div class="subtitle" id="loading-text">Memuat Kenangan Cerita Kita...</div>
+        <div id="loading-percent" style="font-size: 1.2rem; font-weight: bold; margin-top: 5px;">0%</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: MAIN COVER (FOTO BARU SUDAH DI-INPUT DI SINI) -->
+    <div class="screen" id="s3">
+        <img src="https://i.postimg.cc/B6S56PVy/c1a97143-e434-4400-9cfd-ea0f268ca552.jpg" alt="Foto Pertama Kita" class="main-photo">
+        <div class="title">ONLY US</div>
+        <div class="subtitle" style="color: #808080;">Season 1 • Sejak 2021</div>
+        <button class="btn" onclick="nextScreen(4)">▶ PUTAR</button>
+    </div>
+
+    <!-- SCREEN 4: INTRO -->
+    <div class="screen" id="s4">
+        <div class="subtitle">Pengantar</div>
+        <p class="fade-text">Hai, Mas.
+        Kalau kamu lagi buka website ini...
+        berarti aku berhasil bikin sesuatu yang selama ini cuma ada di kepalaku.
+        Aku tahu ini mungkin bukan hadiah paling mahal. Bukan juga hadiah paling mewah.
+        Tapi aku harap... ini bisa jadi tempat buat kita pulang. Tempat buat mengingat semua cerita yang pernah kita lewati.
+        Kalau nanti suatu hari kita lupa... semoga website ini bisa mengingatkannya untuk kita.
+        Jadi... selamat datang. Di cerita kita.</p>
+        <button class="btn btn-next" onclick="nextScreen(5)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 5: EPISODE 1 -->
+    <div class="screen" id="s5">
+        <div class="subtitle">Episode 1</div>
+        <div class="title" style="font-size: 1.8rem;">How We Met (2021)</div>
+        <p class="fade-text">Lucu ya. Kita mulai semuanya cuma sebagai dua mahasiswa yang sama-sama datang ke kampus.
+        Waktu itu... aku sama sekali nggak kepikiran kalau orang yang cuma aku kenal sebagai teman kuliah... bakal jadi seseorang yang paling susah aku tinggal.
+        Aku juga nggak tahu kapan semuanya berubah. Nggak ada momen ajaib. Nggak ada musik romantis. Nggak ada yang tiba-tiba bilang cinta.
+        Semuanya berjalan pelan. Sesederhana obrolan kecil. Sapaan singkat. Dan rasa nyaman yang tumbuh tanpa kita sadari.</p>
+        <button class="btn btn-next" onclick="nextScreen(6)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 6: EPISODE 2 -->
+    <div class="screen" id="s6">
+        <div class="subtitle">Episode 2</div>
+        <div class="title" style="font-size: 1.8rem;">The Boy Who Asked Me to Tie His Hair (2022)</div>
+        <p class="fade-text">Semester tiga. Mungkin kamu masih ingat. Aku yang hampir selalu nebeng kalau pulang. Hehehe... Makasih ya, Mas. Udah sering jadi "ojol" pribadi-ku.
+        Terus ada satu kejadian yang sampai sekarang kalau aku ingat bikin senyum sendiri. Kamu minta aku iketin rambutmu. Katamu... "Biar ganteng." Padahal sekarang aku tahu. Itu modus. Dan aku juga heran. Kenapa waktu itu aku nurut aja. Mungkin... karena ternyata aku juga mulai nyaman sama kamu.
+        Lalu... Desember. Camping. Aku masih ingat dinginnya malam itu. Aku nggak tahu kenapa. Tapi setiap mengingat camping... yang muncul di kepalaku selalu kamu.</p>
+        <button class="btn btn-next" onclick="nextScreen(7)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 7: EPISODE 3 -->
+    <div class="screen" id="s7">
+        <div class="subtitle">Episode 3</div>
+        <div class="title" style="font-size: 1.8rem;">Was It Our First Date?</div>
+        <p class="fade-text">Sampai sekarang kita masih beda pendapat. Kamu selalu bilang... first date kita itu waktu di Cafe Prajurit. Padahal menurutku... itu cuma pulang kuliah terus main. Hehehe.
+        Kalau menurutku... first date yang paling berkesan justru malam ke Pacet. Dan mungkin... itu akan selalu jadi favoritku.</p>
+        <button class="btn btn-next" onclick="nextScreen(8)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 8: EPISODE 4 -->
+    <div class="screen" id="s8">
+        <div class="subtitle">Episode 4</div>
+        <div class="title" style="font-size: 1.8rem;">The Drive I'll Never Forget</div>
+        <p class="fade-text">Kalau ada yang bertanya... apa bentuk cinta paling sederhana yang pernah aku rasakan? Jawabanku bukan bunga. Bukan hadiah. Bukan kata-kata romantis. Jawabanku adalah... usaha.
+        Hari itu... Paginya kamu sudah pergi ke Pacet sama kakakmu. Lalu pulang lagi ke Sidoarjo. Sorenya... kamu masih sempat datang ke Surabaya buat jemput aku. Lalu kita berangkat lagi ke Pacet. Dan setelah malam semakin larut... kamu masih nganter aku balik ke kos.
+        Kalau dipikir-pikir... capek ya. Tapi kamu nggak pernah mengeluh. Saat itu aku sadar. Ada seseorang... yang rela menghabiskan tenaga dan waktunya... hanya supaya bisa punya waktu bersamaku. Terima kasih ya, Mas. Karena selalu datang. Meski jalannya jauh.</p>
+        <button class="btn btn-next" onclick="nextScreen(9)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 9: EPISODE 5 -->
+    <div class="screen" id="s9">
+        <div class="subtitle">Episode 5</div>
+        <div class="title" style="font-size: 1.8rem;">We Never Really Said It</div>
+        <p class="fade-text">Lucunya... kita nggak pernah benar-benar saling nembak. Nggak ada pertanyaan... "Mau nggak jadi pacarku?" Nggak ada jawaban... "Iya." Kita cuma... jalan. Hari demi hari. Dan tanpa sadar... hubungan itu tumbuh sendiri. Sampai akhirnya... aku nggak bisa lagi membayangkan hari-hari tanpa kamu.
+        Dan yang paling lucu... aku baru tahu kalau ternyata... kamu yang suka duluan. Untung aja. Kalau aku yang harus mulai dulu... kayaknya nggak bakal berani.</p>
+        <button class="btn btn-next" onclick="nextScreen(10)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 10: EPISODE 6 -->
+    <div class="screen" id="s10">
+        <div class="subtitle">Episode 6</div>
+        <div class="title" style="font-size: 1.8rem;">Our First LDR</div>
+        <p class="fade-text">Agustus 2023. Kita harus pisah. Kamu ke Batam. Aku tetap di Surabaya.
+        Lucu ya. Dulu kita sempat billing... "Lima bulan kok." Dan benar. Kita berhasil melewatinya. Waktu itu aku pikir... itu akan jadi LDR pertama sekaligus terakhir kita. Ternyata... hidup punya cerita lain.</p>
+        <button class="btn btn-next" onclick="nextScreen(11)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 11: EPISODE 7 -->
+    <div class="screen" id="s11">
+        <div class="subtitle">Episode 7</div>
+        <div class="title" style="font-size: 1.8rem;">We Made It</div>
+        <p class="fade-text">Akhirnya kamu pulang. Kita mulai sibuk sama skripsi. Dan... jujur aja. Aku masih inget. Siapa orang paling bandel waktu skripsi. Iya. Kamu. Hehehe. Kalau nggak dimarahin dulu... kayaknya revisinya nggak jalan. Tapi untungnya... kamu tetap menyelesaikannya.
+        Dan... kita akhirnya wisuda. Cepat ya. Rasanya baru kemarin kita jadi maba. Tahu-tahu sudah pakai toga. Aku bangga sama kamu. Bangga banget.</p>
+        <button class="btn btn-next" onclick="nextScreen(12)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 12: EPISODE 8 -->
+    <div class="screen" id="s12">
+        <div class="subtitle">Episode 8</div>
+        <div class="title" style="font-size: 1.8rem;">Season Two</div>
+        <p class="fade-text">Setelah D3 selesai... aku benar-benar berpikir... "Kayaknya habis ini kita LDR." Mama juga sudah bilang. Kalau nanti aku diminta ke Batam. Jujur... aku takut. Takut banget.
+        Tapi ternyata... hidup bikin plot twist. Kita lanjut S1. Hahaha. Sampai sekarang aku masih bertanya-tanya. Kamu lanjut karena memang pengen kuliah lagi... atau karena nggak mau jauh sama aku?
+        Apapun alasannya... terima kasih. Karena akhirnya kita bisa belajar lagi. Berjuang lagi. Skripsi lagi. Wisuda lagi. Dan lagi-lagi... aku bangga melihat kita sampai di garis finish bersama.</p>
+        <button class="btn btn-next" onclick="nextScreen(13)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 13: EPISODE 9 -->
+    <div class="screen" id="s13">
+        <div class="subtitle">Episode 9</div>
+        <div class="title" style="font-size: 1.8rem;">The Plot Twist We Never Expected</div>
+        <p class="fade-text">Saat semuanya terasa akan berakhir... justru cerita baru dimulai. Aku pindah ke Batam. Lalu... entah kebetulan atau memang rezeki. Kita sama-sama diterima di MagangHub. Masih ingat nggak waktu itu? Kita sama-sama nggak nyangka. Dan akhirnya... 24 November 2025. Kita berangkat.
+        Kali ini... bukan LDR. Tapi benar-benar satu kota. Bahkan satu tempat kerja. Aku senang. Karena akhirnya... setelah sekian lama... kita bisa menghabiskan hari-hari bersama lagi. Dan aku juga bersyukur... Mama mengizinkan kamu sering datang. Tujuh bulan. Tujuh bulan yang rasanya berlalu terlalu cepat.</p>
+        <button class="btn btn-next" onclick="nextScreen(14)">Lanjut</button>
+    </div>
+
+    <!-- SCREEN 14: LAST EPISODE -->
+    <div class="screen" id="s14">
+        <div class="subtitle">Last Episode</div>
+        <div class="title" style="font-size: 1.8rem;">See You Again</div>
+        <p class="fade-text">30 Juli. Hari itu akhirnya datang juga. Hari ketika kamu harus pulang ke Sidoarjo. Aku sudah berusaha kuat. Tapi ternyata... tetap sesedih itu.
+        Lucu ya. Dulu kita pernah LDR. Dan kita berhasil. Tapi kali ini... rasanya jauh lebih berat. Mungkin karena aku sudah terbiasa ada kamu. Terbiasa makan bareng. Pulang bareng. Cerita setelah kerja.
+        Dan sekarang... aku harus belajar lagi. Belajar menjalani hari-hari tanpa bisa melihatmu secara langsung.</p>
+        <button class="btn" onclick="nextScreen(15)">Baca Surat dari Erin</button>
+    </div>
+
+    <!-- SCREEN 15: LETTER -->
+    <div class="screen" id="s15">
+        <div class="subtitle">Surat Cinta</div>
+        <p class="fade-text" style="font-style: italic; max-width: 550px;">Mas... Terima kasih ya. Terima kasih sudah memilih bertahan. Terima kasih sudah selalu datang. Terima kasih sudah menjadi orang yang paling sabar menghadapi aku.
+        Aku nggak tahu cerita kita nanti akan seperti apa. Aku juga nggak tahu kapan tepatnya kita akan berhenti menghitung jarak.
+        Tapi satu hal yang aku tahu. Kalau nanti aku diminta memilih lagi... Aku tetap akan memilih orang yang sama. Yaitu kamu. Sampai kapan pun.
+
+        Aku sayang kamu. Selalu.</p>
+        <div class="heart">❤️</div>
+        <div style="font-size: 0.9rem; margin-top: 10px; color: #808080;">— Erin</div>
+    </div>
+
+    <script>
+        function startStory(profileName) {
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => { console.log("Musik tertunda"); });
+            startLoading();
+        }
+        function nextScreen(screenId) {
+            const currentActive = document.querySelector('.screen.active');
+            if (currentActive) { currentActive.classList.remove('active'); }
+            setTimeout(() => { document.getElementById('s' + screenId).classList.add('active'); }, 300);
+        }
+        function startLoading() {
+            nextScreen(2);
+            let percent = 0;
+            const bar = document.getElementById('bar');
+            const percentText = document.getElementById('loading-percent');
+            const interval = setInterval(() => {
+                percent += Math.floor(Math.random() * 8) + 3; 
+                if (percent >= 100) {
+                    percent = 100;
+                    clearInterval(interval);
+                    bar.style.width = percent + '%';
+                    percentText.innerText = percent + '%';
+                    setTimeout(() => { nextScreen(3); }, 800);
+                } else {
+                    bar.style.width = percent + '%';
+                    percentText.innerText = percent + '%';
+                }
+            }, 120);
+        }
+    </script>
+</body>
+</html>
